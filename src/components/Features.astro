@@ -1,0 +1,190 @@
+---
+const features = [
+  {
+    icon: 'map-pin',
+    title: 'Registro con GPS',
+    description: 'Guarda automáticamente la ubicación y el nombre del lugar. Visualiza tu mapa personal de hábitos.',
+  },
+  {
+    icon: 'camera',
+    title: 'Fotos privadas',
+    description: 'Adjunta fotos de forma opcional para un seguimiento visual más completo. Siempre privado.',
+  },
+  {
+    icon: 'bar-chart',
+    title: 'Estadísticas de salud',
+    description: 'Gráficos intuitivos con tendencias semanales y mensuales para monitorear tu bienestar digestivo.',
+  },
+  {
+    icon: 'star',
+    title: 'Calificación de sesiones',
+    description: 'Puntúa cada sesión, registra la duración y agrega notas detalladas para un historial completo.',
+  },
+  {
+    icon: 'clock',
+    title: 'Registro rápido',
+    description: 'Interfaz intuitiva que te permite registrar una sesión en menos de 30 segundos. Sin complicaciones.',
+  },
+  {
+    icon: 'shield',
+    title: 'Datos protegidos',
+    description: 'Cifrado de extremo a extremo y autenticación segura. Tus datos de salud son solo tuyos.',
+  },
+];
+---
+
+<section id="features" class="features section">
+  <div class="container">
+    <div class="features__header">
+      <span class="features__label">Características</span>
+      <h2 class="features__title">Todo lo que necesitas para<br /> entender tu salud digestiva</h2>
+      <p class="features__subtitle">
+        Herramientas diseñadas con cuidado para que llevar un registro de tu bienestar sea algo natural y sin esfuerzo.
+      </p>
+    </div>
+
+    <div class="features__grid">
+      {features.map((feature) => (
+        <div class="feature-card">
+          <div class="feature-card__icon">
+            {feature.icon === 'map-pin' && (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            )}
+            {feature.icon === 'camera' && (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+            )}
+            {feature.icon === 'bar-chart' && (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="20" x2="12" y2="10" />
+                <line x1="18" y1="20" x2="18" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="16" />
+              </svg>
+            )}
+            {feature.icon === 'star' && (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            )}
+            {feature.icon === 'clock' && (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            )}
+            {feature.icon === 'shield' && (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            )}
+          </div>
+          <h3 class="feature-card__title">{feature.title}</h3>
+          <p class="feature-card__desc">{feature.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .features {
+    background: var(--bg);
+  }
+
+  .features__header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 3.5rem;
+  }
+
+  .features__label {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+  }
+
+  .features__title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .features__subtitle {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .features__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .feature-card {
+    padding: 2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .feature-card__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    margin-bottom: 1.25rem;
+  }
+
+  [data-theme="dark"] .feature-card__icon {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--color-primary);
+  }
+
+  .feature-card__title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .feature-card__desc {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .features__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 580px) {
+    .features__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
